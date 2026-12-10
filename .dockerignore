@@ -1,0 +1,57 @@
+# 构建上下文裁剪：环境秘密、证书私钥、本机数据库与依赖目录不进镜像。
+# dist 由 Dockerfile 的 build 阶段重新生成，不复制本机旧产物。
+
+.git
+.gitignore
+.gitattributes
+.github
+.githooks
+.claude
+.vscode
+
+# 环境与秘密
+.env
+.env.*
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+*.jks
+
+# 证书只允许空目录；运行时把现有 web.pem/web-key.pem 只读挂载到 /app/certs
+certs/*
+!certs/.gitkeep
+
+# 本机数据库与日志
+*.db
+*.sqlite
+*.sqlite3
+*.db-*
+*.db-journal
+*.log
+
+# 依赖与构建产物
+node_modules/
+dist/
+coverage/
+.pytest_cache/
+.vite/
+.cache/
+
+# 测试、规格、文档和部署文件不参与运行镜像
+src/test/
+scripts/tests/
+openspec/
+docs/
+deploy/
+Dockerfile
+.dockerignore
+Jenkinsfile
+README.md
+
+# 其他本机产物
+*.tar
+*.tar.gz
+*.zip
+.DS_Store
